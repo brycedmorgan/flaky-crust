@@ -20,6 +20,15 @@
 
 ## Session Log
 
+### 2026-12-03 — Revived for a Braydn review; Matt's contact is open to a look
+
+- **Why now:** Braydn asked to review Industrial Supply on 3 Dec (3:45 PM call). The repo had been quiet since 13 Oct.
+- **News since the last entry (group text, 4 Nov):** Matt spoke to a contact at Industrial Supply on 2 Nov. Matt says the contact "is good to check out what we got" and "likes the idea a lot." Name and role are unknown. Braydn wants an internal QA first. Bryce said he would build v0.2. **v0.2 is not started.**
+- **Shipped:** the demo on https://onecounter.co showed October arrival dates. They now count business days from today. Deployed.
+- **Not received from Matt (checked texts and the gullstack mailbox only):** the 20 to 50 line part list, the contact's name, the SBD EDI 846 answer. On 14 Oct he was also waiting on 3 more brand logins.
+- **The live site is sample data.** Only Milwaukee has a connector. DeWalt and 3M were checked by hand on 13 Oct.
+- **Pick up next:** get the part list, build the DeWalt and 3M connectors, run the list for v0.2, then meet Matt's contact.
+
 ### 2026-10-13 (later) — Product named Onecounter; first site built
 
 - **Name picked by Bryce: Onecounter.** Shortlist was Tierline, Onecounter, Partyard, Quoteyard. Clean `.com`s are all taken; `onecounter.co` and `onecounter.io` looked free on 13 Oct (recheck before buying). Nothing bought yet.

@@ -280,7 +280,7 @@ body{margin:0}
       <div class="spec-row"><span class="k">Your net price</span><span class="ex">$289.00 / EA</span><span class="why">What you pay at your tier. Not list. Not a guess.</span></div>
       <div class="spec-row"><span class="k">List price</span><span class="ex">$449.00 / EA</span><span class="why">So you can see your margin at a glance.</span></div>
       <div class="spec-row"><span class="k">Stock</span><span class="ex">142 cases on hand</span><span class="why">A count where the brand gives one. A yes or backorder flag where it doesn't.</span></div>
-      <div class="spec-row"><span class="k">Arrives</span><span class="ex">Thu, Oct 16</span><span class="why">The ship or delivery date to your branch.</span></div>
+      <div class="spec-row"><span class="k">Arrives</span><span class="ex"><span id="arr">In 2 days</span></span><span class="why">The ship or delivery date to your branch.</span></div>
       <div class="spec-row"><span class="k">Ships from</span><span class="ex">Fontana, CA</span><span class="why">The warehouse it leaves from, when the brand says.</span></div>
     </div>
     <p class="spec-note">Each brand shares different details. Onecounter shows what the brand shows and never fills a gap with a guess.</p>
@@ -327,18 +327,21 @@ body{margin:0}
 
 <script>
 (function(){
+  // Sample arrival dates count business days from today, so the demo never goes stale.
+  const day=n=>{const d=new Date();while(n>0){d.setDate(d.getDate()+1);if(d.getDay()%6)n--}return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
+  document.getElementById('arr').textContent=day(2);
   const C = [
     {m:"Milwaukee",p:"2767-20",d:"M18 FUEL 1/2\" High Torque Impact Wrench, tool only",net:289,list:449,u:"EA",s:"In stock",ok:true,a:"",f:"",t:"impact wrench 1/2 torque m18 fuel"},
-    {m:"DeWalt",p:"DCF900B",d:"20V MAX XR 1/2\" High Torque Impact Wrench, tool only",net:274,list:429,u:"EA",s:"Available",ok:true,a:"Fri, Oct 17",f:"Fontana, CA",t:"impact wrench 1/2 torque 20v xr"},
+    {m:"DeWalt",p:"DCF900B",d:"20V MAX XR 1/2\" High Torque Impact Wrench, tool only",net:274,list:429,u:"EA",s:"Available",ok:true,a:day(3),f:"Fontana, CA",t:"impact wrench 1/2 torque 20v xr"},
     {m:"Milwaukee",p:"2960-20",d:"M18 FUEL 3/8\" Mid-Torque Impact Wrench, tool only",net:219,list:339,u:"EA",s:"Backorder",ok:false,a:"",f:"",t:"impact wrench 3/8 mid torque m18 fuel"},
-    {m:"DeWalt",p:"DCD771C2",d:"20V MAX 1/2\" Drill/Driver Kit, 2 batteries",net:99,list:159,u:"EA",s:"Available",ok:true,a:"Fri, Oct 17",f:"Fontana, CA",t:"drill driver kit 20v"},
+    {m:"DeWalt",p:"DCD771C2",d:"20V MAX 1/2\" Drill/Driver Kit, 2 batteries",net:99,list:159,u:"EA",s:"Available",ok:true,a:day(3),f:"Fontana, CA",t:"drill driver kit 20v"},
     {m:"Milwaukee",p:"2801-20",d:"M18 Compact Brushless 1/2\" Drill/Driver, tool only",net:89,list:139,u:"EA",s:"In stock",ok:true,a:"",f:"",t:"drill driver m18 brushless"},
     {m:"Milwaukee",p:"2904-20",d:"M18 FUEL 1/2\" Hammer Drill/Driver, tool only",net:179,list:279,u:"EA",s:"In stock",ok:true,a:"",f:"",t:"hammer drill driver m18 fuel"},
-    {m:"3M",p:"6200",d:"Half Facepiece Reusable Respirator, Medium",net:142,list:198,u:"CS of 24",s:"88 cases",ok:true,a:"Wed, Oct 15",f:"",t:"respirator half facepiece mask ppe"},
-    {m:"3M",p:"2091",d:"Particulate Filter P100, 2 per bag",net:268,list:371,u:"CS of 100",s:"142 cases",ok:true,a:"Wed, Oct 15",f:"",t:"respirator filter p100 particulate ppe"},
-    {m:"3M",p:"8210",d:"N95 Particulate Respirator",net:118,list:164,u:"CS of 160",s:"Lead time 4 days",ok:false,a:"Mon, Oct 20",f:"",t:"respirator n95 disposable mask ppe"},
+    {m:"3M",p:"6200",d:"Half Facepiece Reusable Respirator, Medium",net:142,list:198,u:"CS of 24",s:"88 cases",ok:true,a:day(2),f:"",t:"respirator half facepiece mask ppe"},
+    {m:"3M",p:"2091",d:"Particulate Filter P100, 2 per bag",net:268,list:371,u:"CS of 100",s:"142 cases",ok:true,a:day(2),f:"",t:"respirator filter p100 particulate ppe"},
+    {m:"3M",p:"8210",d:"N95 Particulate Respirator",net:118,list:164,u:"CS of 160",s:"Lead time 4 days",ok:false,a:day(4),f:"",t:"respirator n95 disposable mask ppe"},
     {m:"Milwaukee",p:"48-22-8424",d:"PACKOUT Rolling Tool Box",net:139,list:209,u:"EA",s:"In stock",ok:true,a:"",f:"",t:"tool box packout rolling storage"},
-    {m:"DeWalt",p:"DWST08250",d:"TOUGHSYSTEM 2.0 Rolling Tool Box",net:129,list:199,u:"EA",s:"Backorder",ok:false,a:"Oct 29 est.",f:"Fort Mill, SC",t:"tool box toughsystem rolling storage"}
+    {m:"DeWalt",p:"DWST08250",d:"TOUGHSYSTEM 2.0 Rolling Tool Box",net:129,list:199,u:"EA",s:"Backorder",ok:false,a:day(12)+" est.",f:"Fort Mill, SC",t:"tool box toughsystem rolling storage"}
   ];
   const q=document.getElementById('q'), rows=document.getElementById('rows'), sum=document.getElementById('sum'), copy=document.getElementById('copy');
   const chips=[...document.querySelectorAll('.chip')];

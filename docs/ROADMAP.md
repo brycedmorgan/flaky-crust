@@ -5,6 +5,12 @@
 
 ---
 
+## Where we are — 3 Dec 2026
+
+- **A contact at Industrial Supply will look at it** (Matt, 4 Nov). Name, role and budget authority are unknown.
+- **Order of work:** internal QA with Braydn and Matt, then v0.2 on a real part list, then the meeting with Matt's contact.
+- v0.2 is not started. It needs the part list and the DeWalt and 3M connectors. The 13 Oct list below still stands.
+
 ## Where we are — 13 Oct 2026
 
 - **Product name: Onecounter.** "Flaky Crust" stays the codename and repo name. Live site: https://onecounter.co (Vercel project `onecounter`, salty-caddie, deployed from `site/`, `noindex`). Listed as coming soon at hoodoo.ventures/ventures/#onecounter.
