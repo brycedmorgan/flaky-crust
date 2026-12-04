@@ -20,6 +20,13 @@
 
 ## Session Log
 
+### 2026-12-04 — Pitch leads with finding the part; Matt and Braydn updated
+
+- **Pitch corrected:** Matt's main pain on the first call (2026-07-20) was seeing what manufacturers have: stock, price, lead time and ship-from. Price alone is too narrow. The line is now "Who has it, what's your price, and when will it arrive? One search answers all three."
+- **Sent:** the review page went by text to Matt and Braydn, one text each. Matt was asked again for 20 to 50 Milwaukee, DeWalt and 3M parts.
+- **Gap:** search by product name works only in the demo. It is now proposed for v0.2.
+- **Pick up next:** build v0.2 when Matt's parts arrive.
+
 ### 2026-12-03 — Revived for a Braydn review; Matt's contact is open to a look
 
 - **Why now:** Braydn asked to review Industrial Supply on 3 Dec (3:45 PM call). The repo had been quiet since 13 Oct.
